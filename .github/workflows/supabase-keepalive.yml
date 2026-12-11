@@ -1,0 +1,33 @@
+name: Supabase database activity
+
+on:
+  schedule:
+    - cron: "17 0,12 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  database-read:
+    name: Read one public service
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Query Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.KEEPALIVE_SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.KEEPALIVE_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$SUPABASE_URL" || -z "$SUPABASE_KEY" ]]; then
+            echo "Configure KEEPALIVE_SUPABASE_URL and KEEPALIVE_SUPABASE_PUBLISHABLE_KEY in repository secrets."
+            exit 1
+          fi
+          curl --fail --silent --show-error --retry 2 --max-time 30 \
+            --get "${SUPABASE_URL%/}/rest/v1/services" \
+            --data-urlencode 'select=id' \
+            --data-urlencode 'limit=1' \
+            --header "apikey: $SUPABASE_KEY" \
+            --header "Authorization: Bearer $SUPABASE_KEY" \
+            --output /dev/null
+          echo "Supabase database read succeeded."
