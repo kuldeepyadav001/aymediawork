@@ -16,17 +16,17 @@ export type StudioStat = {
 
 export const STUDIO_STATS: readonly StudioStat[] = [
   {
-    value: "34M+",
+    value: "50M+",
     label: "Views generated",
     note: "Across published portfolio edits",
   },
   {
-    value: "1.2M+",
+    value: "1.6M+",
     label: "Likes earned",
     note: "Audience response to the work",
   },
   {
-    value: "34",
+    value: "43",
     label: "Portfolio videos",
     note: "Published on our verified profile",
   },
